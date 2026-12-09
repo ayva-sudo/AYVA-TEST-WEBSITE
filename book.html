@@ -66,6 +66,10 @@ nav .links a,nav .r a{white-space:nowrap}
 @media (max-width:767px){:root{--g:14px}.bar{font-size:10px;padding:0 40px 0 12px;justify-content:flex-start;gap:8px}.bar .t{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}nav{padding:0 18px}nav .links,nav .r a:not(.btn){display:none}.end1{padding-top:14vh}.end1 .sub{font-size:15px}.end1 .acts{flex-wrap:wrap;justify-content:center}.fl{font-size:10px}.sec{padding-top:9vh;padding-bottom:9vh}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.w>i{transition:none;transform:none}}
 .k-white{stroke:var(--wh);fill:none}.k-grey{stroke:#A5A29A;fill:none}.k-blue{stroke:var(--y);fill:none}
+.ticker .big .tkd i{transition:color .8s ease-out,text-shadow .8s ease-out}
+.ticker .big .tkd.gl i,[data-tk] i.gl{color:var(--y);text-shadow:0 0 .35em rgba(47,129,238,.55),0 0 .08em rgba(47,129,238,.9);transition:none}
+[data-tk] i{font-style:normal;transition:color .8s ease-out,text-shadow .8s ease-out}
+@media (prefers-reduced-motion:reduce){.ticker .big .tkd i,[data-tk] i{transition:none}}
 .bk{padding-top:calc(var(--bar) + 60px + 7vh);padding-bottom:10vh;display:grid;grid-template-columns:5fr 6fr;gap:5vw;align-items:start}
 .bl h1{font:400 clamp(36px,4vw,62px)/1.02 var(--disp);letter-spacing:-.04em;max-width:11em}
 .eyebrow{color:var(--w50);margin-bottom:3.4vh;display:flex;flex-wrap:wrap;gap:6px 14px}.eyebrow b{color:var(--y);font-weight:400}.eyebrow i{font-style:normal;color:var(--w30)}
@@ -168,22 +172,27 @@ window.VT=window.VT||(function(){
  function inHours(d){const c=ct(d);return c.wd<5&&c.h>=7&&c.h<17}
  const model=(mult)=>hours(new Date())*300*mult;
  const R=(a,b)=>a+Math.random()*(b-a);
- function start(cb,o){o=Object.assign({mult:1,tick:[4,15],inc:3,trickle:[60,180]},o||{});let shown=Math.floor(model(o.mult));cb(shown,true);
-  (function next(){const live=inHours(new Date());const d=live?R(o.tick[0],o.tick[1]):R(o.trickle[0],o.trickle[1]);
-   setTimeout(()=>{if(live){const def=model(o.mult)-shown;let inc=0;
-     if(def>=1)inc=1+Math.floor(Math.random()*Math.min(o.inc,def));else if(def>-6*o.mult)inc=1;
-     shown+=inc}else shown+=1;
-    cb(shown,false);next()},d*1000)})();
+ /* v3 (9 Dec): base = clock model at page load; live ticks accrue on top for the visit (+1 every 0.8–2s, ~1 in 8 ticks +2/+3) */
+ function start(cb,o){o=Object.assign({mult:1},o||{});let shown=Math.floor(model(o.mult));cb(shown,true);
+  (function next(){setTimeout(()=>{const r=Math.random();shown+=(r<.08?2:r<.12?3:1)*o.mult;cb(shown,false);next()},R(800,2000))})();
   return()=>shown}
  const fmt=n=>Math.floor(n).toLocaleString('en-US');
  /* per-digit roll; reduced motion = plain swap */
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
- function roll(el,n){const s=fmt(n);if(RM){el.textContent=s;return}
-  if(!el._r||el._r.length!==s.length){el.innerHTML=s.split('').map(ch=>ch===','?'<span class="rc">,</span>':'<span class="tkd"><span class="rs">'+'0123456789'.split('').map(x=>'<i>'+x+'</i>').join('')+'</span></span>').join('');el._r=s;el.setAttribute('aria-label',s)}
-  const st=el.querySelectorAll('.tkd .rs');let k=0;for(const ch of s){if(ch===',')continue;st[k].style.transform='translateY('+(-(+ch))+'em)';k++}el._r=s;el.setAttribute('aria-label',s)}
- return{model,start,roll,fmt,inHours}})();
+ function glow(nodes,prev,s){let j=0;const out=[];for(let i=0;i<s.length;i++)if(s[i]!==',')out.push(i);
+  const pv=prev||'';const off=s.length-pv.length;nodes.forEach((n,k)=>{const i=out[k];if(prev!=null&&pv[i-off]!==s[i]){n.classList.remove('gl');void n.offsetWidth;n.classList.add('gl');clearTimeout(n._g);n._g=setTimeout(()=>n.classList.remove('gl'),520)}})}
+ function roll(el,n){const s=fmt(n);if(RM){el.textContent=s;return}const prev=el._r;
+  if(!el._r||el._r.length!==s.length){el.innerHTML=s.split('').map(ch=>ch===','?'<span class="rc">,</span>':'<span class="tkd"><span class="rs">'+'0123456789'.split('').map(x=>'<i>'+x+'</i>').join('')+'</span></span>').join('')}
+  const st=el.querySelectorAll('.tkd .rs');let k=0;for(const ch of s){if(ch===',')continue;st[k].style.transform='translateY('+(-(+ch))+'em)';k++}
+  if(prev&&prev.length===s.length)glow([...el.querySelectorAll('.tkd')],prev,s);el._r=s;el.setAttribute('aria-label',s)}
+ /* footer: plain digits, changed ones flash blue */
+ function flash(el,n){const s=fmt(n);if(RM){el.textContent=s;return}const prev=el._f;
+  if(!prev||prev.length!==s.length){el.innerHTML=s.split('').map(ch=>ch===','?',':'<i>'+ch+'</i>').join('')}
+  else{const is=[...el.querySelectorAll('i')];let k=0;for(const ch of s){if(ch===',')continue;is[k].textContent=ch;k++}glow(is,prev,s)}
+  el._f=s}
+ return{model,start,roll,flash,fmt,inHours}})();
 
-const tks=[...document.querySelectorAll('[data-tk]')];if(tks.length)VT.start(n=>tks.forEach(e=>e.textContent=VT.fmt(n)));
+const tks=[...document.querySelectorAll('[data-tk]')];if(tks.length)VT.start(n=>tks.forEach(e=>VT.flash(e,n)));
 })();
 (function(){
 const $=s=>document.querySelector(s),LINK='https://book.vimcal.com/p/swen/30-minute-meeting';
