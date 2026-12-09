@@ -70,6 +70,12 @@ nav .links a,nav .r a{white-space:nowrap}
 .ticker .big .tkd.gl i,[data-tk] i.gl{color:var(--y);text-shadow:0 0 .35em rgba(47,129,238,.55),0 0 .08em rgba(47,129,238,.9);transition:none}
 [data-tk] i{font-style:normal;transition:color .8s ease-out,text-shadow .8s ease-out}
 @media (prefers-reduced-motion:reduce){.ticker .big .tkd i,[data-tk] i{transition:none}}
+
+/* footer sign-off (9 Dec): option 4 tagline above the wordmark, hero-tagline style */
+.end1 .signoff{margin:12vh 0 0;display:flex;flex-direction:column;align-items:center;text-align:center;font:500 clamp(12px,1.05vw,15px)/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--wh)}
+.end1 .signoff span{white-space:nowrap}
+.end1 .signoff+.wm{margin-top:5vh}
+@media (max-width:767px){.end1 .signoff{font-size:min(12px,2.85vw);letter-spacing:.05em;margin-top:9vh}}
 .bk{padding-top:calc(var(--bar) + 60px + 7vh);padding-bottom:10vh;display:grid;grid-template-columns:5fr 6fr;gap:5vw;align-items:start}
 .bl h1{font:400 clamp(36px,4vw,62px)/1.02 var(--disp);letter-spacing:-.04em;max-width:11em}
 .eyebrow{color:var(--w50);margin-bottom:3.4vh;display:flex;flex-wrap:wrap;gap:6px 14px}.eyebrow b{color:var(--y);font-weight:400}.eyebrow i{font-style:normal;color:var(--w30)}
