@@ -11,3 +11,15 @@
 - drafts/img/hero-slide-3-*: v4/img/bigsky.jpg (mountain log yard), carried over from v4. Source and licence not recorded; confirm before launch.
 - drafts/img/plumbing-steel-pipe-colour-*, stacked-steel-colour-*: colour originals of the steel image, refs/chatgpt-images/ventura-stacked-steel-wide.jpg (AI-generated reference image).
 - drafts/img/lumber-stacked-colour-*: colour version of Mark Stebnicki's Pexels photo 12278588.
+- drafts/img/cs-richards-yard-1200.jpg, -1600.jpg (Richards case-study band and home card, variant A): AI-generated on 9 Dec 2026 with Grok Bot's image tool. A building-supply yard with covered lumber sheds, a flatbed delivery truck and a branch building. Colour, no people, no logos. Not a real Richards location. No third-party licence; replaces the rejected lumber-stacked photo.
+- drafts/img/cs-roofmart-shingles-warehouse-1200.jpg, -1600.jpg (Roofmart case-study band and home card, variant A): AI-generated on 9 Dec 2026 with Grok Bot's image tool. Pallets of asphalt shingle bundles in a warehouse, with a boom truck in a snowy yard outside. Colour, no people, no logos, no metal roof. Not a real Roofmart location. No third-party licence; replaces the rejected red-roof photo.
+- Why AI: Unsplash and Pexels search couldn't be reached from the box (403 / bot check). The only free-licence matches on Openverse were 1024px Flickr CC BY-SA photos, too small for a full-width band and needing attribution. Swap in licensed stock or real customer photos if preferred.
+
+## Final-pass additions (9 Dec 2026)
+- erp/pill-*.png: ERP logos shown one at a time in the "Connects to" pill. Trademarks belong to their owners; vendor permission or trademark-guideline compliance is still needed before launch (see LAUNCH-CHECKLIST.md). Rendered from the originals, trimmed and resized to 120px high (PNG).
+  - pill-dmsi-agility.png (DMSi Agility), pill-infor.png (Infor CloudSuite), pill-netsuite.png (Oracle NetSuite), pill-sap.png (SAP S/4HANA): ventura.ai's own assets, https://ventura.ai/logos/erp/dmsi-agility.svg, infor.svg, netsuite.png, sap.png (fetched 9 Dec 2026).
+  - pill-dynamics365.png (Microsoft Dynamics 365 and Dynamics 365 Business Central): the icon cropped from ventura.ai's https://ventura.ai/logos/erp/microsoft-dynamics.jpg. Business Central uses the same Dynamics 365 icon, as the live site does.
+  - pill-epicor.png (Epicor BisTrack, Prophet 21 and Eclipse): Epicor wordmark SVG saved earlier at src/erp/epicor.svg (single-colour #025064). The original vendor URL wasn't recorded; ventura.ai's own https://ventura.ai/logos/erp/epicor.svg is the fallback, but it has tiny "Software Corporation" text that doesn't read at pill size.
+- erp/dmsi.png, epicor.png etc. (no "pill-" prefix): older white/grey logos for the hidden "Works with" ribbon.
+- cs-richards-yard-*.jpg, cs-roofmart-shingles-warehouse-*.jpg: AI-generated photos for the Richards and Roofmart case studies (see the draft notes above). Copied from drafts/img/ into images/.
+- Outlook demo (#erp): all example data (Marcus Hale, Cedar Ridge Framing, Job 4471, SO-10482). Outlook logo drawn inline as a simple icon, not the official asset.
