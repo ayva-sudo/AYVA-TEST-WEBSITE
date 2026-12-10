@@ -347,9 +347,9 @@ nav .links a,nav .r a{white-space:nowrap}
 .frame .ph .sl.on{opacity:1}
 .frame .ph .sl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,13,.30) 0%,rgba(14,14,13,0) 48%),linear-gradient(90deg,rgba(14,14,13,.18),rgba(14,14,13,0) 40%)}
 
-.frame .ph .s3::after{background:linear-gradient(180deg,rgba(14,14,13,.52) 0%,rgba(14,14,13,.18) 45%,rgba(14,14,13,0) 62%),linear-gradient(90deg,rgba(14,14,13,.18),rgba(14,14,13,0) 40%)}
-.frame .ph .s3{background-image:url(images/hero-yard-2400.jpg);background-image:image-set(url(images/hero-yard-2400.jpg) 1x,url(images/hero-yard-3200.jpg) 2x);background-position:50% 55%;background-size:cover}
-@media (max-width:767px){.frame .ph .sl{background-size:cover!important}.frame .ph .s3{background-position:62% 50%}}
+.frame .ph .s3::after{background:linear-gradient(0deg,rgba(14,14,13,.28) 0%,rgba(14,14,13,0) 22%)}
+.frame .ph .s3{filter:saturate(1.1) brightness(1.06);background-image:url(images/hero-yard-2400.jpg);background-image:image-set(url(images/hero-yard-2400.jpg) 1x,url(images/hero-yard-3200.jpg) 2x);background-position:50% 0%;background-size:cover}
+@media (max-width:767px){.frame .ph .sl{background-size:cover!important}.frame .ph .s3{background-position:50% 0%}}
 
 /* 8 trade tiles (9 Dec): 4-col bento, rows 2+2 / 2+1+1 / 1+1+2 */
 .tgrid.t8{grid-template-columns:repeat(4,1fr)}
@@ -459,6 +459,13 @@ nav .links a,nav .r a{white-space:nowrap}
 #erp.ibA .in{grid-template-columns:1fr;gap:6vh}
 #erp .ovd{display:block;width:100%;max-width:1240px;margin:0 auto}
 @media (max-width:767px){#erp .ovd{margin:0}}
+
+/* 9 Dec bright hero: no grain, no dark tint, local scrims for text only */
+.frame>.grain{display:none}
+.frame>.tint{background:none}
+.hB .tagl{text-shadow:0 1px 3px rgba(0,0,0,.45),0 2px 22px rgba(0,0,0,.5)}
+.hB .tagl::before{width:640px;height:140px;background:radial-gradient(closest-side,rgba(10,10,10,.34),rgba(10,10,10,0))}
+.hB .bl .btn.line{background:rgba(14,14,13,.28);backdrop-filter:blur(6px)}
 /* nav v2 (9 Dec): Option A, simplified. How it works · Who we serve ▾ · Case studies + Book a demo */
 nav .links{display:flex;gap:40px;align-items:center}
 nav .links a,nav .ddb{font:400 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--wh);text-decoration:none;opacity:.86;white-space:nowrap}
@@ -883,8 +890,6 @@ window.__ovdRender=function(t){manual=true;halt();render(t)};
    <div class="card"><span class="mono">Your ERP stays the source of truth</span><h4>Catalog, pricing and orders stay where they are. Ventura drafts; your rep reviews and posts.</h4></div>
    <div class="card"><span class="mono">Security</span><h4>SOC 2 Type II.</h4></div>
   </div>
- <div class="rl mono"><span>Connected to</span><span>7 ERPs and CRMs</span></div>
- <div class="ribbon erp" aria-label="Supported ERP and CRM systems"><div class="track"><span class="ep"><img src="images/erp/dmsi.png" width="140" height="33" alt="DMSi Agility"><span class="mono">Agility</span></span><span class="ep"><img src="images/erp/epicor.png" width="170" height="22" alt="Epicor"><span class="mono">Prophet 21 · Eclipse · BisTrack</span></span><span class="ep"><img src="images/erp/dynamics365.png" width="115" height="40" alt="Microsoft Dynamics 365"><span class="mono">Business Central</span></span><span class="ep"><img src="images/erp/infor.png" width="46" height="46" alt="Infor"></span><span class="ep"><img src="images/erp/netsuite.png" width="112" height="41" alt="Oracle NetSuite"></span><span class="ep"><img src="images/erp/sap.png" width="93" height="46" alt="SAP"></span><span class="ep"><img src="images/erp/salesforce.png" width="66" height="46" alt="Salesforce"><span class="mono">CRM</span></span><span class="ep dup" aria-hidden="true"><img src="images/erp/dmsi.png" width="140" height="33" alt=""><span class="mono">Agility</span></span><span class="ep dup" aria-hidden="true"><img src="images/erp/epicor.png" width="170" height="22" alt=""><span class="mono">Prophet 21 · Eclipse · BisTrack</span></span><span class="ep dup" aria-hidden="true"><img src="images/erp/dynamics365.png" width="115" height="40" alt=""><span class="mono">Business Central</span></span><span class="ep dup" aria-hidden="true"><img src="images/erp/infor.png" width="46" height="46" alt=""></span><span class="ep dup" aria-hidden="true"><img src="images/erp/netsuite.png" width="112" height="41" alt=""></span><span class="ep dup" aria-hidden="true"><img src="images/erp/sap.png" width="93" height="46" alt=""></span><span class="ep dup" aria-hidden="true"><img src="images/erp/salesforce.png" width="66" height="46" alt=""><span class="mono">CRM</span></span></div></div>
 </section>
 
 <section class="proof qS" id="proof"><div class="phd"><div class="mono"><b>05</b>Customers</div><h2 class="rev">What <em>distributors say.</em></h2><p class="mono">Live with distributors doing $10B+ in sales</p></div>
