@@ -186,7 +186,7 @@ nav .links a,nav .r a{white-space:nowrap}
 .quote footer img{width:auto;max-width:110px;object-fit:contain;opacity:.8}
 .quote footer b{display:block;font:600 19px/1.25 var(--sans);color:var(--wh);margin-bottom:3px}.quote footer .mono{color:var(--w50);font-size:10px}
 .quote footer .ti{display:block;font:400 15px/1.4 var(--sans);color:var(--wh);opacity:.86}
-.quote .tag span:first-child{background:var(--wh);color:var(--bk);padding:4px 11px;border-radius:999px;font-size:11px;letter-spacing:.1em;line-height:1.3}
+.quote .tag{justify-content:flex-end}.quote .tag span:first-child{background:none;color:var(--w50);padding:0;border-radius:0;font-size:inherit;letter-spacing:inherit;line-height:inherit}
 /* results: separate stats block, before/after cross-out (v5) */
 .results{padding:6vh var(--g) 16vh}
 .results .phd{margin-bottom:6vh}
@@ -211,6 +211,8 @@ nav .links a,nav .r a{white-space:nowrap}
 .pc.pcq .ba .a.q{font:400 clamp(26px,2.3vw,34px)/1.12 var(--disp);letter-spacing:-.03em;text-wrap:balance}
 .pc.pcq .ba small{margin-top:14px}
 .pc.pc-all{text-decoration:none;color:inherit}.pc.pc-all .ba .a{font:400 clamp(28px,2.4vw,36px)/1.1 var(--disp);letter-spacing:-.03em}.pc.pc-all:hover .ba .a{color:var(--y)}
+
+.quote .qph{margin:22px 0 0;border-radius:8px;overflow:hidden;aspect-ratio:16/8;background:#0E1626}.quote .qph img{display:block;width:100%;height:100%;object-fit:cover;opacity:1;max-width:none}
 .end .acts{display:flex;gap:12px;align-items:center}
 .fl{color:var(--w50);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .fl a{text-decoration:none}.fl a:hover{color:var(--wh)}
@@ -604,7 +606,7 @@ nav .mnav{display:none}
  <div class="sheet" id="sheet"><div class="glow"></div>
   <h2 class="rev" id="ph2"><span class="yl">Nobody should</span> be retyping orders.</h2>
   <div class="side"><p>Inside reps spend hours a day keying emails, PDFs and handwritten lists into the ERP. Ventura reads them, matches every line and drafts the order for review.</p>
-   <div class="stats mono"><div><b>2–3 hrs</b>back per rep, daily</div><div><b>21 days</b>to roll out</div></div></div>
+   <div class="stats mono"><div><b>21 days</b>to roll out</div></div></div>
  </div>
 </div></section>
 
@@ -969,7 +971,7 @@ window.__ovdRender=function(t){manual=true;halt();render(t)};
 </div></section>
 
 <section class="proof qS" id="proof"><div class="phd"><div class="mono"><b>03</b>Customers</div><h2 class="rev">What <em>distributors say.</em></h2><p class="mono">Live with distributors doing $10B+ in sales</p></div>
- <div class="qg"><article class="pc quote"><div class="tag mono"><span>CFO</span><span>65+ locations · 700+ employees</span></div><blockquote>“We saw huge potential to reallocate sales capacity toward higher-value work.”</blockquote><footer><img src="images/logos/richards.png" width="91" height="33" alt="Richards Building Supply"><div class="who"><img class="hs" src="images/people/ted-dometita.jpg" alt="Ted Dometita" width="56" height="56" loading="lazy"><div><b>Ted Dometita</b><span class="ti">Chief Financial Officer, Richards Building Supply</span></div></div></footer></article><article class="pc quote"><div class="tag mono"><span>COO</span><span>23 branches · 425+ employees</span></div><blockquote>“It’s super-powering our sales representatives”</blockquote><footer><img src="images/logos/new-castle.png" width="110" height="25" alt="New Castle Building Products"><div class="who"><img class="hs" src="images/people/keith-haskell.jpg" alt="Keith Haskell" width="56" height="56" loading="lazy"><div><b>Keith Haskell</b><span class="ti">Chief Operating Officer, New Castle Building Products</span></div></div></footer></article></div></section>
+ <div class="qg"><article class="pc quote"><div class="tag mono"><span>65+ locations · 700+ employees</span></div><blockquote>“We saw huge potential to reallocate sales capacity toward higher-value work.”</blockquote><footer><img src="images/logos/richards.png" width="91" height="33" alt="Richards Building Supply"><div class="who"><img class="hs" src="images/people/ted-dometita.jpg" alt="Ted Dometita" width="56" height="56" loading="lazy"><div><b>Ted Dometita</b><span class="ti">Chief Financial Officer, Richards Building Supply</span></div></div></footer></article><article class="pc quote"><div class="tag mono"><span>23 branches · 425+ employees</span></div><blockquote>“It’s super-powering our sales representatives”</blockquote><footer><img src="images/logos/new-castle.png" width="110" height="25" alt="New Castle Building Products"><div class="who"><img class="hs" src="images/people/keith-haskell.jpg" alt="Keith Haskell" width="56" height="56" loading="lazy"><div><b>Keith Haskell</b><span class="ti">Chief Operating Officer, New Castle Building Products</span></div></div></footer></article></div></section>
 
 <section class="tiles" id="tiles"><div class="hd"><h2 class="rev">Fluent in <em>your materials.</em></h2><p>Match the grades, dimensions and units your customers ask for.</p></div>
  <div class="tgrid t8">
